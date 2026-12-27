@@ -86,3 +86,26 @@ Zippto_Night_Owl_Analysis/
 4. **Refund Timestamp Shift (+6h):** Every `REFUNDED` (`-R`) row is stamped **exactly 6 hours** after its parent `DELIVERED` order. Linking refunds via `parent_order_id` prevents misclassifying night refunds as day refunds.
 5. **Fixed Night Store Cost Spine:** Used a `CROSS JOIN` spine of all 16 night-enabled stores × 56 nights (896 store-nights × ₹2,300 = ₹20,60,800) so zero-order store-nights are never omitted or double-counted.
 6. **Experiment Denominator:** Computed rates over all `42,000` assigned users (including zero-order users), verified no Sample Ratio Mismatch (*p* = 0.339), pre-launch balance (*p* = 0.826), and no daytime cannibalization (*p* = 0.275).
+
+---
+
+## Live Dashboard
+
+**URL:** _add after deployment_
+
+`app.py` is a Streamlit dashboard that reads the finished results in `analysis_summary.xlsx`.
+
+Run locally:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The full analysis pipeline uses `requirements-analysis.txt`.
+
+### Filters and unavailable metrics
+- City and Night/Day filters update the KPIs and charts that have data at that level.
+- The date (week) filter applies to the weekly trend only, which covers all cities.
+- For a city selection, day contribution margin, day on-time % and experiment lift are not available.
+- Day orders, day AOV and day refund rate by city are derived as city total minus night.
